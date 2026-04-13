@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "theme.schema.json",
+  "title": "Theme Manifest",
+  "type": "object",
+  "required": [
+    "key",
+    "displayName",
+    "baseTheme"
+  ],
+  "properties": {
+    "key": {
+      "type": "string"
+    },
+    "displayName": {
+      "type": "string"
+    },
+    "baseTheme": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sourceUrl": {
+      "type": "string"
+    },
+    "supportedComponents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overriddenComponents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "fallbackStrategy": {
+      "type": "string",
+      "enum": [
+        "base",
+        "none"
+      ]
+    },
+    "stylingHooks": {
+      "type": "object"
+    }
+  }
+}

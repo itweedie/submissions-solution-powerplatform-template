@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "serviceId": "lost-visitor-pass",
+  "name": "Report a lost visitor pass",
+  "description": "Report a lost or stolen visitor pass",
+  "journeyType": "taskList",
+  "theme": {
+    "baseTheme": "moj",
+    "variantTheme": null
+  },
+  "version": "1.0.0",
+  "journey": {
+    "taskGroups": [
+      {
+        "id": "group-reporter",
+        "title": "Your details",
+        "tasks": [
+          {
+            "id": "task-contact",
+            "title": "Contact information",
+            "pages": [
+              "contact-details"
+            ],
+            "required": true,
+            "dependsOn": []
+          }
+        ]
+      },
+      {
+        "id": "group-incident",
+        "title": "Incident details",
+        "tasks": [
+          {
+            "id": "task-incident",
+            "title": "Report the incident",
+            "pages": [
+              "incident-details"
+            ],
+            "required": true,
+            "dependsOn": [
+              "task-contact"
+            ]
+          }
+        ]
+      }
+    ],
+    "pages": {
+      "task-list": {
+        "title": "Report a lost visitor pass",
+        "type": "taskList"
+      },
+      "contact-details": {
+        "title": "Contact details",
+        "type": "form",
+        "questions": [
+          {
+            "id": "reporter-name",
+            "type": "text",
+            "label": "Your name",
+            "validation": [
+              {
+                "type": "required",
+                "message": "Enter your name"
+              }
+            ]
+          },
+          {
+            "id": "reporter-email",
+            "type": "email",
+            "label": "Your email address",
+            "validation": [
+              {
+                "type": "required",
+                "message": "Enter your email address"
+              },
+              {
+                "type": "email",
+                "message": "Enter a valid email address"
+              }
+            ]
+          }
+        ],
+        "next": "task-list"
+      },
+      "incident-details": {
+        "title": "Incident details",
+        "type": "form",
+        "questions": [
+          {
+            "id": "pass-number",
+            "type": "text",
+            "label": "Visitor pass number",
+            "hint": "This is printed on the front of the pass",
+            "validation": [
+              {
+                "type": "required",
+                "message": "Enter the pass number"
+              }
+            ]
+          },
+          {
+            "id": "incident-description",
+            "type": "textarea",
+            "label": "Describe how the pass was lost or stolen",
+            "validation": [
+              {
+                "type": "required",
+                "message": "Describe what happened"
+              }
+            ]
+          }
+        ],
+        "next": "task-list"
+      },
+      "confirmation": {
+        "title": "Report submitted",
+        "type": "confirmation",
+        "heading": "Report submitted",
+        "body": "We have received your report of a lost visitor pass.",
+        "referencePrefix": "LVP"
+      }
+    }
+  }
+}

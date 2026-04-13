@@ -1,0 +1,30 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "journey.schema.json",
+  "title": "Journey Definition",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "serviceId": {
+      "type": "string"
+    },
+    "journeyType": {
+      "type": "string",
+      "enum": [
+        "simpleLinear",
+        "taskList"
+      ]
+    },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "pages": {
+      "type": "object"
+    }
+  }
+}
