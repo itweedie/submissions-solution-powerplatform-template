@@ -1,5 +1,5 @@
 import { readFileSync, readdirSync } from 'fs';
-import { join, dirname } from 'path';
+import { join, dirname, resolve, sep } from 'path';
 import { fileURLToPath } from 'url';
 import { JourneyProvider } from './journeyProvider.js';
 
@@ -15,7 +15,8 @@ export class LocalJsonProvider extends JourneyProvider {
   _load(serviceId) {
     if (this._cache.has(serviceId)) return this._cache.get(serviceId);
     if (!/^[a-z0-9-]+$/.test(serviceId)) throw new Error(`Invalid serviceId: ${serviceId}`);
-    const filePath = join(servicesDir, serviceId, 'service.json');
+    const filePath = resolve(servicesDir, serviceId, 'service.json');
+    if (!filePath.startsWith(servicesDir + sep)) throw new Error(`Path traversal detected for serviceId: ${serviceId}`);
     const data = JSON.parse(readFileSync(filePath, 'utf8'));
     this._cache.set(serviceId, data);
     return data;
