@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "service.schema.json",
+  "title": "Service Definition",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "serviceId",
+    "name",
+    "description",
+    "journeyType",
+    "theme",
+    "version",
+    "journey"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "serviceId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "journeyType": {
+      "type": "string",
+      "enum": [
+        "simpleLinear",
+        "taskList"
+      ]
+    },
+    "theme": {
+      "type": "object",
+      "required": [
+        "baseTheme"
+      ],
+      "properties": {
+        "baseTheme": {
+          "type": "string",
+          "enum": [
+            "gds",
+            "moj",
+            "dwp",
+            "hmrc",
+            "selfDefined"
+          ]
+        },
+        "variantTheme": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "version": {
+      "type": "string"
+    },
+    "journey": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}
